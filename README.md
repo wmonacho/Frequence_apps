@@ -18,7 +18,7 @@ Chaque app Fréquence en vraie application Android : plein écran, son propre lo
 ## Installer sur le téléphone
 
 1. Sur le téléphone, ouvre la page **Releases** du dépôt (connecté à GitHub) et télécharge l'APK voulue :
-   `Frequence-matin.apk`, `Frequence-job.apk`, `Frequence-revision.apk`, `Frequence-trail.apk` `Frequence-nid.apk` (NID : recherche d'appartement à Nice) ou `Frequence-f42.apk` (Fréquence 42 : planning 42 jusqu'au diplôme),
+   `Frequence-matin.apk`, `Frequence-job.apk`, `Frequence-revision.apk`, `Frequence-trail.apk`, `Frequence-nid.apk` (NID : recherche d'appartement à Nice) ou `Frequence-f42.apk` (Fréquence 42 : planning 42 jusqu'au diplôme),
    et pour les apps de langages : `Coda-rouille.apk` (Rust), `Coda-bitabit.apk` (C++), `Coda-dodiese.apk` (C#) `Coda-miseenprod.apk` (Mise en prod : terminal, Git, SQL, API, sécurité, IA),
    `Coda-charpente.apk` (Charpente : architecture, conception, system design) `Coda-socle.apk` (Socle : algorithmes, structures de données, mémoire, réseau, bases) ou `Coda-mue.apk` (Mue : recoder en Python sans IA, classes, pandas, matplotlib).
 2. Ouvre le fichier. Android demande d'autoriser Chrome à installer des applis : accepte.
