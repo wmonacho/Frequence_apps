@@ -64,6 +64,12 @@ android {
             resValue("string", "app_name", "NID")
             buildConfigField("String", "START_URL", "\"https://claude.ai/artifact/C14pdjrXxFDUjvG8ZfH4EF\"")
         }
+        create("f42") {
+            dimension = "app"
+            applicationIdSuffix = ".f42"
+            resValue("string", "app_name", "Fréquence 42")
+            buildConfigField("String", "START_URL", "\"https://claude.ai/artifact/C4uU14PXDaMHskzshBPA7h\"")
+        }
         // Famille « Coda » : les apps d'apprentissage des langages.
         create("rouille") {
             dimension = "app"

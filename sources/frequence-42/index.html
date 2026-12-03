@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fréquence 42</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, net, encourageant — un carnet de bord, pas un patron.
+   IDEA: son propre calendrier d'alternance (semaines bleues / orange) devenu un horaire de quai.
+   PICTURE: la journée elle-même, en grand, avec heures suspendues ; la frise des semaines jusqu'au 🎓.
+   COLOUR and TYPE: encre profonde ou blanc, bleu école #3a2bf0, orange maison #f08a2c ; Sora.
+   LAYOUT: une colonne mobile, barre d'onglets en bas, contenus jusqu'à 720px. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f2,#0e0f13);--card:light-dark(#fff,#181a21);--ink:light-dark(#121318,#f1f1ee);--mut:light-dark(#686c76,#9ba0ab);--line:light-dark(#e3e3de,#2a2d36);--blue:light-dark(#3a2bf0,#7a6fff);--org:light-dark(#e57a1c,#ffa04d);--soft:light-dark(#eeedfd,#232046);--osoft:light-dark(#fdf0e3,#33261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(4vw,14px) 20px}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:20px;margin:24px 0 10px;font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.nav{display:flex;gap:6px}
+.ib{min-width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;padding:0 12px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.b-b{background:var(--soft);color:var(--blue)}.b-m{background:var(--osoft);color:var(--org)}.b-f{background:var(--line);color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.focus{margin:10px 0 0;font-size:15px}
+.min{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.start{display:flex;align-items:center;gap:10px;margin:12px 0}
+.start input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.blk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start}
+.tm{font-weight:800;font-size:17px;padding-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.bd{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--mut);border-radius:14px;padding:6px 8px}
+.k-p .bd{border-left-color:var(--blue)}.k-e .bd{border-left-color:var(--org)}.k-r .bd{border-left-color:light-dark(#8a8fa0,#6c7180)}.k-x .bd{border-left-color:var(--line)}.k-j .bd{border-left-color:light-dark(#b9b0ff,#4a4380)}
+.r1,.r2{display:flex;align-items:center;gap:4px}
+.r2{color:var(--mut);font-size:14px;flex-wrap:wrap}
+.ck{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--line);font-weight:800;color:transparent}
+.done .ck{background:var(--blue);border-color:var(--blue);color:#fff}
+.done .tt{text-decoration:line-through;color:var(--mut)}
+.tt{flex:1;border:0;background:transparent;font-size:16px;font-weight:600;padding:8px 4px;border-radius:8px}
+.tt:focus{background:var(--bg)}
+.star{width:40px;height:40px;flex:none;color:var(--line);font-size:20px}
+.star.on{color:var(--org)}
+.sm{min-width:36px;height:36px;border-radius:10px;font-weight:600}
+.sm:hover{background:var(--bg)}
+.dur{min-width:62px;text-align:center;white-space:nowrap}
+.end{margin:10px 0 0 72px;font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.chip.sug{border-color:var(--blue);color:var(--blue);font-weight:600}
+.custom{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:8px;margin-top:10px}
+.custom input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.btn{height:44px;padding:0 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600}
+.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.empty{text-align:center;padding:26px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style>
+<main class="wrap" id="app"><h1>Fréquence 42</h1><p class="mut">Chargement…</p></main>
+
+<style>
+.wk{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:4px 0}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:-12px;width:3px;background:var(--line)}
+.rail i{position:relative;width:16px;height:16px;border-radius:50%;margin-top:18px;background:var(--org)}
+.wk.b .rail i{background:var(--blue)}.wk.f .rail i{background:var(--mut)}
+.wk.now .card{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.wk .card{padding:12px 14px}
+.wh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.wh b{font-size:16px;white-space:nowrap}
+.wf{width:100%;border:0;background:transparent;font-size:15px;padding:6px 0;border-radius:6px}
+.wf:focus{background:var(--bg)}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.go{font-size:14px;color:var(--blue);font-weight:600;min-height:36px}
+.pj{display:grid;gap:8px}
+.ph{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ph b{font-size:16px}
+.pm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.pm select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px;color:var(--ink)}
+.ev{display:flex;gap:4px}
+.ev i{width:16px;height:16px;border-radius:5px;background:var(--line)}
+.ev i.on{background:var(--org)}
+.ok .ph b{text-decoration:line-through;color:var(--mut)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:clamp(22px,7vw,30px);font-weight:800;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0}
+.pip{width:clamp(40px,13vw,56px);aspect-ratio:1;border-radius:50%;border:3px solid var(--line)}
+.pip.on{background:var(--org);border-color:var(--org)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;font-size:13px;color:var(--mut);text-decoration:none;font-weight:600;gap:3px}
+.tabs a b{font-size:19px;line-height:1}
+.tabs a.on{color:var(--blue)}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:18px}
+</style>
+<nav class="tabs" id="tabs">
+<a href="#jour" data-t="jour"><b>◷</b>Journée</a>
+<a href="#semaines" data-t="semaines"><b>≡</b>Semaines</a>
+<a href="#projets" data-t="projets"><b>◆</b>Projets</a>
+<a href="#points" data-t="points"><b>●</b>Points</a>
+</nav>
+
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const monday=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fdate=s=>{const d=parse(s);return JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]};
+const fshort=s=>{const d=parse(s);return d.getDate()+' '+MOIS[d.getMonth()]};
+const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const TARGET='2027-03-15';
+
+const WEEKS=[
+['2026-11-30','m','Réviser linear regression · avancer Leaffliction · donner des corrections pour stocker des points'],
+['2026-12-07','m','Rendu linear regression (lun.-mar.) · rendu Leaffliction (mer.-ven., deadline 13)'],
+['2026-12-14','b','N-puzzle avec le mate lun.-mar. · rendu N-puzzle mer.-ven.'],
+['2026-12-21','m','Tourner la vidéo (lun.) · rendu vidéo (mar.) · coder Tokenizer'],
+['2026-12-28','f','Semaine légère · finir Tokenizer · lire Krpsim · corrections pour la vidéo'],
+['2027-01-04','b','Krpsim avec le mate · fin des corrections vidéo · rendu Gomoku'],
+['2027-01-11','m','Rendu Tokenizer (lun.-mer.) · entretien Cleeven jeu. 15 · commencer Tokenizer_art'],
+['2027-01-18','b','Rendu Krpsim (lun.-mer.) · lancement Music_room avec le mate (jeu.-ven.)'],
+['2027-01-25','m','Tokenizer_art · avancer ta partie de Music_room'],
+['2027-02-01','m','Rendu Tokenizer_art (~2-4) · Music_room seul'],
+['2027-02-08','b','Music_room avec le mate · mise en commun'],
+['2027-02-15','m','Music_room seul + tests · stocker des points'],
+['2027-02-22','m','Music_room seul · marge pour un projet raté · 5 points en stock'],
+['2027-03-01','b','Finir Music_room (lun.) · rendu mar.-ven.'],
+['2027-03-08','b','Marge : fails et recorrections · diplôme 🎓']
+];
+const WT={b:['Semaine école · mate dispo','b-b'],m:['Chez toi','b-m'],f:['Fêtes · semaine légère','b-f']};
+
+const PRJ=[
+{id:'lr',n:'ft_linear_regression',t:'Solo',need:3,st:'pret',w:'7-8 déc.'},
+{id:'leaf',n:'Leaffliction',t:'Solo',need:3,st:'cours',w:'9-11 déc. · deadline 13'},
+{id:'np',n:'N-puzzle',t:'Mate',need:3,st:'todo',w:'16-18 déc.'},
+{id:'vid',n:'Vidéo de stage',t:'Solo',need:8,st:'todo',w:'22 déc. → 8 janv. · corrections de 30 min'},
+{id:'gom',n:'Gomoku',t:'Binôme',need:3,st:'cours',w:'4-8 janv.'},
+{id:'tok',n:'Tokenizer',t:'Solo',need:3,st:'todo',w:'11-13 janv.'},
+{id:'krp',n:'Krpsim',t:'Mate',need:3,st:'todo',w:'18-20 janv.'},
+{id:'toka',n:'Tokenizer_art',t:'Solo',need:3,st:'todo',w:'~2-4 févr.'},
+{id:'mr',n:'Music_room',t:'Mate',need:3,st:'todo',w:'2-5 mars'}
+];
+const ST={todo:'À faire',cours:'En cours',pret:'Prêt à rendre',eval:'En correction',ok:'Validé'};
+
+const PRESETS=[
+['Projet — focus',45,'p'],['Projet — court',30,'p'],['Avec le mate',90,'p'],
+['Correction donnée',90,'e'],['Correction reçue',90,'e'],['Correction vidéo',30,'e'],
+['Mini apps',10,'r'],['Recherche d’emploi',30,'r'],['Admin',15,'r'],['Rangement',15,'r'],['Course',45,'r'],
+['Marche',10,'x'],['Pause',15,'x'],['Repas',60,'x'],['Trajet école',60,'x'],['Jeu (après le minimum)',60,'j']
+];
+const TPL={
+maison:['Journée maison',[['Mini apps',10,'r',1],['Projet — focus',45,'p',1],['Pause',15,'x'],['Projet — focus',45,'p'],['Repas',60,'x'],['Marche',10,'x'],['Recherche d’emploi',30,'r',1],['Admin',15,'r'],['Rangement',15,'r']]],
+mate:['Avec le mate',[['Mini apps',10,'r'],['Avec le mate',90,'p',1],['Pause',15,'x'],['Avec le mate',90,'p'],['Repas',60,'x'],['Marche',10,'x'],['Avec le mate',60,'p'],['Recherche d’emploi',30,'r',1]]],
+ecole:['Jour d’école (rendu)',[['Trajet école',60,'x'],['Correction reçue',90,'e',1],['Correction donnée',90,'e'],['Repas',60,'x'],['Correction reçue',90,'e'],['Correction donnée',90,'e'],['Trajet école',60,'x'],['Mini apps',10,'r']]],
+leger:['Journée légère',[['Mini apps',10,'r',1],['Projet — court',30,'p',1],['Recherche d’emploi',30,'r'],['Rangement',15,'r']]]
+};
+
+const def=()=>({days:{},proj:{},pts:{stock:0,given:0},wk:{}});
+let S=def();
+try{const j=localStorage.getItem('f42');if(j)S=Object.assign(def(),JSON.parse(j))}catch(e){}
+
+let view=ymd(new Date()),tab='jour',noteTxt='',ref=null,writing=false,again=false,timer=0,lastJ='';
+const app=document.getElementById('app');
+let uid=Date.now();const nid=()=>(uid++).toString(36);
+
+function save(){
+  try{localStorage.setItem('f42',JSON.stringify(S))}catch(e){}
+  clearTimeout(timer);timer=setTimeout(push,700);
+}
+function push(){
+  if(!ref)return;
+  if(writing){again=true;return}
+  writing=true;lastJ=JSON.stringify(S);
+  ref.set(JSON.parse(lastJ)).catch(e=>{note(e&&e.code==='quota_exceeded'?'Stockage plein':'Sauvegarde sur cet appareil seulement')}).finally(()=>{writing=false;if(again){again=false;push()}});
+}
+function note(t){noteTxt=t;const n=document.getElementById('note');if(n)n.textContent=t}
+
+const weekOf=s=>{const m=monday(s);return WEEKS.find(w=>w[0]===m)};
+const focusOf=w=>S.wk[w[0]]??w[2];
+const pst=p=>Object.assign({st:p.st,ev:0},S.proj[p.id]);
+function sugTpl(s){const d=parse(s).getDay(),w=weekOf(s);if(d===0||d===6||!w||w[1]==='f')return'leger';return w[1]==='b'?'mate':'maison'}
+
+function renderJour(){
+  const w=weekOf(view),day=S.days[view],today=ymd(new Date());
+  let h=`<div class="top"><div><p class="mut" style="margin:0">${view===today?'Aujourd’hui':'Journée'}</p><h1>${esc(fdate(view))}</h1></div>
+  <div class="nav"><button class="ib" data-a="prev" aria-label="Jour précédent">‹</button>${view!==today?'<button class="ib" data-a="today">Auj.</button>':''}<button class="ib" data-a="next" aria-label="Jour suivant">›</button></div></div>`;
+  if(w){const t=WT[w[1]];h+=`<span class="badge ${t[1]}"><span class="dot"></span>${t[0]}</span><p class="focus">${esc(focusOf(w))}</p>`}
+  if(!day||!day.blocks.length){
+    const sg=sugTpl(view);
+    h+=`<div class="card empty" style="margin-top:16px"><p style="margin:0 0 12px;font-weight:600">Comment tu veux monter ta journée ?</p><div class="chips" style="justify-content:center">${Object.entries(TPL).map(([k,v])=>`<button class="chip ${k===sg?'sug':''}" data-a="tpl" data-k="${k}">${v[0]}</button>`).join('')}<button class="chip" data-a="copy">Reprendre hier</button></div><p class="mut" style="margin:12px 0 0">Ou ajoute des blocs un par un plus bas.</p></div>`;
+  }else{
+    const mins=day.blocks.filter(b=>b.m),md=mins.filter(b=>b.done).length,pct=mins.length?Math.round(md/mins.length*100):0;
+    h+=`<div class="min"><b style="white-space:nowrap">Minimum ${md}/${mins.length}</b><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <p class="mut" style="margin:0">${mins.length&&md===mins.length?'Minimum fait. Tout le reste, c’est du bonus.':'Le minimum d’abord (★), le jeu ensuite.'}</p>
+    <div class="start"><label for="st" class="mut">Début</label><input type="time" id="st" data-a="start" value="${esc(day.start||'09:30')}"><button class="chip ghost" data-a="clear" style="margin-left:auto">Vider</button></div><ol class="tl">`;
+    let [hh,mm]=(day.start||'09:30').split(':').map(Number),t=hh*60+mm;
+    day.blocks.forEach((b,i)=>{const s=t;t+=b.d;
+      h+=`<li class="blk k-${b.k}${b.done?' done':''}"><div class="tm">${hm(s)}<small>${hm(t)}</small></div><div class="bd">
+      <div class="r1"><button class="ck" data-a="ck" data-i="${i}" aria-label="Fait">✓</button><input class="tt" data-a="tt" data-i="${i}" value="${esc(b.t)}" aria-label="Nom du bloc"><button class="star${b.m?' on':''}" data-a="star" data-i="${i}" aria-label="Minimum du jour">★</button></div>
+      <div class="r2"><button class="sm" data-a="dm" data-i="${i}" aria-label="Moins 5 minutes">−</button><span class="dur">${b.d} min</span><button class="sm" data-a="dp" data-i="${i}" aria-label="Plus 5 minutes">+</button><span style="flex:1"></span><button class="sm" data-a="up" data-i="${i}" aria-label="Monter">↑</button><button class="sm" data-a="dn" data-i="${i}" aria-label="Descendre">↓</button><button class="sm" data-a="del" data-i="${i}" aria-label="Supprimer">×</button></div></div></li>`});
+    h+=`</ol><p class="end">Fin vers ${hm(t)}</p>`;
+  }
+  h+=`<h2>Ajouter un bloc</h2><div class="chips">${PRESETS.map((p,i)=>`<button class="chip" data-a="add" data-i="${i}">${esc(p[0])} · ${p[1]}′</button>`).join('')}</div>
+  <form class="custom" id="cf"><input id="cn" placeholder="Bloc perso (ex. Leaffliction : Augmentation)" aria-label="Nom"><input id="cd" type="number" min="5" step="5" value="45" aria-label="Minutes"><button class="btn">Ajouter</button></form>`;
+  return h;
+}
+function renderSemaines(){
+  const cur=monday(ymd(new Date()));
+  const left=Math.max(0,Math.round((parse(TARGET)-parse(ymd(new Date())))/864e5));
+  let h=`<h1>Jusqu’au diplôme</h1><p class="mut">${left} jours avant mi-mars · bleu = semaine école (mate dispo), orange = chez toi. Touche un texte pour le modifier.</p><div style="margin-top:14px">`;
+  WEEKS.forEach(w=>{const t=WT[w[1]],e=addD(w[0],4);
+    h+=`<div class="wk ${w[1]}${w[0]===cur?' now':''}"><div class="rail"><i></i></div><div class="card"><div class="wh"><b>${fshort(w[0])} – ${fshort(e)}</b><span class="tag ${t[1]}">${w[0]===cur?'Cette semaine':t[0]}</span></div>
+    <input class="wf" data-a="wf" data-k="${w[0]}" value="${esc(focusOf(w))}" aria-label="Objectif de la semaine"><button class="go" data-a="goto" data-k="${w[0]}">Planifier cette semaine →</button></div></div>`});
+  return h+'</div>';
+}
+function renderProjets(){
+  const ok=PRJ.filter(p=>pst(p).st==='ok').length;
+  let h=`<h1>Projets</h1><p class="mut">${ok}/9 validés · un seul rendu à la fois, avec ~3 points en stock avant.</p><div class="pj" style="margin-top:14px">`;
+  PRJ.forEach(p=>{const s=pst(p);
+    h+=`<div class="card${s.st==='ok'?' ok':''}"><div class="ph"><b>${esc(p.n)}</b><span class="tag ${p.t==='Mate'?'b-b':p.t==='Binôme'?'b-f':'b-m'}">${p.t}</span></div>
+    <p class="mut" style="margin:4px 0 8px">Rendu prévu : ${esc(p.w)}</p>
+    <div class="pm"><select data-a="pst" data-k="${p.id}" aria-label="Statut">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===s.st?' selected':''}>${v}</option>`).join('')}</select>
+    <span style="flex:1"></span><span class="ev" aria-label="Corrections reçues">${Array.from({length:p.need},(_,i)=>`<i class="${i<s.ev?'on':''}"></i>`).join('')}</span><span>${s.ev}/${p.need}</span>
+    <button class="sm" data-a="evm" data-k="${p.id}" aria-label="Retirer une correction">−</button><button class="sm" data-a="evp" data-k="${p.id}" aria-label="Correction reçue">+</button></div></div>`});
+  return h+'</div><p class="note">+ sur un projet = une correction reçue : ça retire aussi 1 point de ton stock.</p>';
+}
+function renderPoints(){
+  const P=S.pts,need=PRJ.reduce((a,p)=>{const s=pst(p);return a+(s.st==='ok'?0:Math.max(0,p.need-s.ev))},0);
+  const toEarn=Math.max(0,need-P.stock);
+  const next=PRJ.find(p=>!['ok'].includes(pst(p).st)&&['pret','eval'].includes(pst(p).st))||PRJ.find(p=>pst(p).st!=='ok');
+  let h=`<h1>Points de correction</h1><p class="mut">Le vrai goulot : max 5 en stock, ~1h30 par correction donnée.</p>
+  <div class="big">${[0,1,2,3,4].map(i=>`<span class="pip${i<P.stock?' on':''}"></span>`).join('')}</div>
+  <p style="text-align:center;margin:0;font-weight:600">${P.stock}/5 en stock${P.stock>=5?' · stock plein : lance un rendu !':''}</p>
+  <div class="row" style="justify-content:center"><button class="btn" data-a="give">J’ai donné une correction</button><button class="btn ghost" data-a="ungive">Annuler</button></div>
+  <div class="stat"><div><b>${toEarn}</b><span>points encore à gagner</span></div><div><b>${P.given}</b><span>corrections données</span></div><div><b>${Math.round(toEarn*1.5)}h</b><span>de corrections à donner</span></div></div>`;
+  if(next){const s=pst(next),miss=Math.max(0,Math.min(next.need,5)-P.stock);h+=`<div class="card" style="margin-top:14px"><b>Prochain rendu : ${esc(next.n)}</b><p class="mut" style="margin:4px 0 0">${miss?`Il te manque ${miss} point${miss>1?'s':''} avant de le lancer sereinement.`:'Tu as assez de points pour le lancer.'} ${s.ev?`Déjà ${s.ev}/${next.need} corrections reçues.`:''}</p></div>`}
+  return h;
+}
+function render(){
+  const f=document.activeElement;if(f&&f.dataset&&['tt','wf'].includes(f.dataset.a))return;
+  app.innerHTML=({jour:renderJour,semaines:renderSemaines,projets:renderProjets,points:renderPoints}[tab])()+`<p class="note" id="note">${esc(noteTxt)}</p>`;
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
+}
+function route(){const h=location.hash.slice(1);tab=['jour','semaines','projets','points'].includes(h)?h:'jour';render();scrollTo(0,0)}
+
+const D=()=>S.days[view]||(S.days[view]={start:'09:30',blocks:[]});
+const mk=(t,d,k,m)=>({id:nid(),t,d,k,m:!!m,done:false});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT'||b.tagName==='SELECT')return;
+  const a=b.dataset.a,i=+b.dataset.i,k=b.dataset.k;let bl;
+  if(a==='prev'){view=addD(view,-1);return render()}
+  if(a==='next'){view=addD(view,1);return render()}
+  if(a==='today'){view=ymd(new Date());return render()}
+  if(a==='goto'){view=k;location.hash='jour';return}
+  if(a==='tpl'){D().blocks=TPL[k][1].map(x=>mk(...x))}
+  else if(a==='copy'){const y=S.days[addD(view,-1)];if(!y||!y.blocks.length){note('Rien hier à reprendre');return}D().start=y.start;D().blocks=y.blocks.map(x=>mk(x.t,x.d,x.k,x.m))}
+  else if(a==='clear'){delete S.days[view]}
+  else if(a==='add'){const p=PRESETS[i];D().blocks.push(mk(p[0],p[1],p[2]))}
+  else if(['ck','star','dm','dp','up','dn','del'].includes(a)){bl=D().blocks;const x=bl[i];if(!x)return;
+    if(a==='ck')x.done=!x.done;if(a==='star')x.m=!x.m;
+    if(a==='dm')x.d=Math.max(5,x.d-5);if(a==='dp')x.d+=5;
+    if(a==='up'&&i>0)[bl[i-1],bl[i]]=[bl[i],bl[i-1]];
+    if(a==='dn'&&i<bl.length-1)[bl[i+1],bl[i]]=[bl[i],bl[i+1]];
+    if(a==='del')bl.splice(i,1)}
+  else if(a==='evp'||a==='evm'){const p=PRJ.find(x=>x.id===k),s=pst(p);
+    if(a==='evp'&&s.ev<p.need){s.ev++;S.pts.stock=Math.max(0,S.pts.stock-1);if(s.st==='todo'||s.st==='cours'||s.st==='pret')s.st='eval';if(s.ev>=p.need)s.st='ok'}
+    if(a==='evm'&&s.ev>0){s.ev--;if(s.st==='ok')s.st='eval'}
+    S.proj[k]=s}
+  else if(a==='give'){S.pts.given++;S.pts.stock=Math.min(5,S.pts.stock+1)}
+  else if(a==='ungive'){if(S.pts.given>0){S.pts.given--;S.pts.stock=Math.max(0,S.pts.stock-1)}}
+  else return;
+  save();render();
+});
+app.addEventListener('change',e=>{
+  const t=e.target,a=t.dataset.a;
+  if(a==='tt'){const x=D().blocks[+t.dataset.i];if(x){x.t=t.value.trim()||x.t;save()}}
+  else if(a==='start'){D().start=t.value||'09:30';save();render()}
+  else if(a==='wf'){const v=t.value.trim();if(v)S.wk[t.dataset.k]=v;else delete S.wk[t.dataset.k];save()}
+  else if(a==='pst'){const p=PRJ.find(x=>x.id===t.dataset.k);S.proj[p.id]=Object.assign(pst(p),{st:t.value});save();render()}
+});
+app.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender){pendingRender=false;render()}},0));
+app.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('cn').value.trim(),d=Math.max(5,+document.getElementById('cd').value||45);if(!n)return;D().blocks.push(mk(n,d,'p'));save();render()});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('tt'))e.target.blur()});
+let pendingRender=false;
+addEventListener('hashchange',route);
+route();
+
+(async()=>{
+  if(!window.claude||!claude.use){note('Sauvegarde sur cet appareil seulement');return}
+  let db=null;try{db=await claude.use('db')}catch(e){}
+  if(!db){note('Sauvegarde sur cet appareil seulement');return}
+  try{ref=db.doc('app/state')}catch(e){return}
+  const lt=setTimeout(()=>note('Synchro pas encore joignable, tes changements restent sur ce téléphone'),10000);
+  ref.onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(lt);note('')}
+    if(s.exists){
+      if(s.metadata.hasPendingWrites)return;
+      const d=s.data(),j=JSON.stringify(d);
+      if(j===lastJ||j===JSON.stringify(S))return;
+      S=Object.assign(def(),JSON.parse(j));lastJ=j;
+      try{localStorage.setItem('f42',j)}catch(e){}
+      const f=document.activeElement;if(f&&f.dataset&&['tt','wf'].includes(f.dataset.a))pendingRender=true;else render();
+    }else if(!s.metadata.fromCache){push()}
+  },()=>{clearTimeout(lt);note('Sauvegarde sur cet appareil seulement')});
+})();
+}
+</script>
+</body>
+</html>

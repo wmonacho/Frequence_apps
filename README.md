@@ -18,7 +18,7 @@ Chaque app Fréquence en vraie application Android : plein écran, son propre lo
 ## Installer sur le téléphone
 
 1. Sur le téléphone, ouvre la page **Releases** du dépôt (connecté à GitHub) et télécharge l'APK voulue :
-   `Frequence-matin.apk`, `Frequence-job.apk`, `Frequence-revision.apk`, `Frequence-trail.apk` ou `Frequence-nid.apk` (NID : recherche d'appartement à Nice),
+   `Frequence-matin.apk`, `Frequence-job.apk`, `Frequence-revision.apk`, `Frequence-trail.apk` `Frequence-nid.apk` (NID : recherche d'appartement à Nice) ou `Frequence-f42.apk` (Fréquence 42 : planning 42 jusqu'au diplôme),
    et pour les apps de langages : `Coda-rouille.apk` (Rust), `Coda-bitabit.apk` (C++), `Coda-dodiese.apk` (C#) `Coda-miseenprod.apk` (Mise en prod : terminal, Git, SQL, API, sécurité, IA),
    `Coda-charpente.apk` (Charpente : architecture, conception, system design) `Coda-socle.apk` (Socle : algorithmes, structures de données, mémoire, réseau, bases) ou `Coda-mue.apk` (Mue : recoder en Python sans IA, classes, pandas, matplotlib).
 2. Ouvre le fichier. Android demande d'autoriser Chrome à installer des applis : accepte.
@@ -46,3 +46,8 @@ en sont tirées, le motif réduit à 62 % pour tenir dans la zone visible du mas
 `tools/nid/collecte.py` interroge chaque matin Bien'ici, Orpi, Laforêt, Foncia et Locservice (`sources.py`), fusionne les doublons (T2/T3 à Nice, 1 100 € CC max, sans colocation), garde l'hypercentre et le Port
 autour du 12 avenue Félix Faure (Vieux-Nice exclu), note les annonces et prépare leurs photos. La tâche planifiée l'exécute puis écrit
 les nouvelles annonces dans la base de l'app.
+
+## Fréquence 42
+
+Planning 42 jusqu'au diplôme (journées modulables, semaines école/maison, projets, points de correction).
+Code de la page : `sources/frequence-42/index.html`. Logo synthwave : `logos/f42.svg`, régénéré par `logos/f42.py` (puis `rsvg-convert`).
