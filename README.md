@@ -18,7 +18,7 @@ Chaque app Fréquence en vraie application Android : plein écran, son propre lo
 ## Installer sur le téléphone
 
 1. Sur le téléphone, ouvre la page **Releases** du dépôt (connecté à GitHub) et télécharge l'APK voulue :
-   `Frequence-matin.apk`, `Frequence-job.apk`, `Frequence-revision.apk`, `Frequence-trail.apk`, `Frequence-nid.apk` (NID : recherche d'appartement à Nice), `Frequence-f42.apk` (Fréquence 42 : planning 42 jusqu'au diplôme) ou `Frequence-f2027.apk` (Fréquence 2027 : présidentielle, faits sourcés et programmes),
+   `Frequence-matin.apk`, `Frequence-job.apk`, `Frequence-revision.apk`, `Frequence-trail.apk`, `Frequence-nid.apk` (NID : recherche d'appartement à Nice), `Frequence-f42.apk` (Fréquence 42 : planning 42 jusqu'au diplôme) ou `Frequence-f2027.apk` (Fréquence 2027 : présidentielle, faits sourcés et programmes), `Atelier-IT.apk` (Atelier IT : fiches techniques d'installation, pas à pas),
    et pour les apps de langages : `Coda-rouille.apk` (Rust), `Coda-bitabit.apk` (C++), `Coda-dodiese.apk` (C#) `Coda-miseenprod.apk` (Mise en prod : terminal, Git, SQL, API, sécurité, IA),
    `Coda-charpente.apk` (Charpente : architecture, conception, system design) `Coda-socle.apk` (Socle : algorithmes, structures de données, mémoire, réseau, bases) ou `Coda-mue.apk` (Mue : recoder en Python sans IA, classes, pandas, matplotlib).
 2. Ouvre le fichier. Android demande d'autoriser Chrome à installer des applis : accepte.
@@ -56,3 +56,9 @@ Code de la page : `sources/frequence-42/index.html`. Logo synthwave : `logos/f42
 
 Faits sourcés et programmes pour la présidentielle de 2027. Logo : `logos/f2027.svg`, régénéré par `logos/f2027.py`
 (cocarde brouillée par une onde, le 7 en éclair), puis `rsvg-convert` pour les deux calques de l'icône.
+
+## Atelier IT
+
+Parcours d'installation informatique : une fiche par manip, commandes, pannes et questions à Claude.
+Logo : `logos/atelier.svg`, régénéré par `logos/atelier.py` (une baie de serveurs, IT et un curseur de terminal),
+puis `rsvg-convert` pour les deux calques de l'icône.

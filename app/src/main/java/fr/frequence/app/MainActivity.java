@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Message;
 import android.webkit.CookieManager;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -21,7 +22,10 @@ public class MainActivity extends Activity {
         "accounts.google.com", "appleid.apple.com"
     };
 
+    private static final int CHOIX_FICHIER = 1;
+
     private WebView web;
+    private ValueCallback<Uri[]> attenteFichier;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -60,6 +64,27 @@ public class MainActivity extends Activity {
 
         // Liens ouverts « dans un nouvel onglet » (sources d'un article, etc.).
         web.setWebChromeClient(new WebChromeClient() {
+            // Champ « joindre un fichier » d'une page : sans ceci, la WebView l'ignore.
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> retour, FileChooserParams params) {
+                if (attenteFichier != null) attenteFichier.onReceiveValue(null);
+                attenteFichier = retour;
+                Intent choix = params.createIntent();
+                // createIntent() ne garde que le premier type accepté : on les remet tous.
+                String[] types = String.join(",", params.getAcceptTypes()).split(",");
+                if (types.length > 1) {
+                    choix.setType("*/*");
+                    choix.putExtra(Intent.EXTRA_MIME_TYPES, types);
+                }
+                try {
+                    startActivityForResult(choix, CHOIX_FICHIER);
+                } catch (Exception e) {
+                    attenteFichier = null;
+                    return false;
+                }
+                return true;
+            }
+
             @Override
             public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
                 WebView popup = new WebView(MainActivity.this);
@@ -99,6 +124,14 @@ public class MainActivity extends Activity {
             startActivity(new Intent(Intent.ACTION_VIEW, u));
         } catch (Exception ignored) {
         }
+    }
+
+    @Override
+    protected void onActivityResult(int demande, int resultat, Intent donnees) {
+        super.onActivityResult(demande, resultat, donnees);
+        if (demande != CHOIX_FICHIER || attenteFichier == null) return;
+        attenteFichier.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultat, donnees));
+        attenteFichier = null;
     }
 
     @Override

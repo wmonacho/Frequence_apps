@@ -33,6 +33,7 @@ jobs:
             flavor=$(basename "$f" | sed -E 's/^app-(.*)-release\.apk$/\1/')
             case "$flavor" in
               rouille|bitabit|dodiese|miseenprod|charpente|socle|mue) cp "$f" "out/Coda-${flavor}.apk" ;;
+              atelier) cp "$f" "out/Atelier-IT.apk" ;;
               *) cp "$f" "out/Frequence-${flavor}.apk" ;;
             esac
           done
