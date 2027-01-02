@@ -72,5 +72,5 @@ Budget, abonnements et achats. Logo : `logos/aurum.svg`, régénéré par `logos
 ## Ogre stellaire
 
 Le jeu spatial. L'APK ouvre la page du jeu : ses mises à jour y arrivent sans réinstaller.
-Logo : `logos/ogre.svg`, régénéré par `logos/ogre.py` (un petit rat qui grignote une planète),
+Logo : `logos/ogre.svg`, régénéré par `logos/ogre.py` (Ratounet, le héros, grignote une planète ; `logos/ratounet.svg` : le personnage seul),
 puis `rsvg-convert` pour les deux calques de l'icône.
