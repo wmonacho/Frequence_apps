@@ -6,12 +6,17 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Message;
 import android.webkit.CookieManager;
+import android.webkit.MimeTypeMap;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Set;
 
 /** Ouvre une app Fréquence (artifact claude.ai) en plein écran, sans l'interface de Chrome. */
 public class MainActivity extends Activity {
@@ -71,7 +76,7 @@ public class MainActivity extends Activity {
                 attenteFichier = retour;
                 Intent choix = params.createIntent();
                 // createIntent() ne garde que le premier type accepté : on les remet tous.
-                String[] types = String.join(",", params.getAcceptTypes()).split(",");
+                String[] types = typesMime(String.join(",", params.getAcceptTypes()).split(","));
                 if (types.length > 1) {
                     choix.setType("*/*");
                     choix.putExtra(Intent.EXTRA_MIME_TYPES, types);
@@ -117,6 +122,27 @@ public class MainActivity extends Activity {
             if (host.equals(d) || host.endsWith("." + d)) return true;
         }
         return false;
+    }
+
+    /** Une page peut demander « .csv » ; Android ne filtre que par type MIME. */
+    private static String[] typesMime(String[] demandes) {
+        Set<String> types = new LinkedHashSet<>();
+        for (String d : demandes) {
+            String t = d.trim().toLowerCase(Locale.ROOT);
+            if (t.startsWith(".")) {
+                t = MimeTypeMap.getSingleton().getMimeTypeFromExtension(t.substring(1));
+                if (t == null) continue;
+            }
+            if (!t.isEmpty()) types.add(t);
+            // Selon les téléphones, un relevé bancaire porte l'un ou l'autre de ces types.
+            if (t.contains("csv") || t.contains("comma-separated")) {
+                types.add("text/csv");
+                types.add("text/comma-separated-values");
+                types.add("application/vnd.ms-excel");
+                types.add("text/plain");
+            }
+        }
+        return types.toArray(new String[0]);
     }
 
     private void openOutside(Uri u) {

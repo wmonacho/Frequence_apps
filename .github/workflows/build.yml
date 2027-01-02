@@ -34,6 +34,8 @@ jobs:
             case "$flavor" in
               rouille|bitabit|dodiese|miseenprod|charpente|socle|mue) cp "$f" "out/Coda-${flavor}.apk" ;;
               atelier) cp "$f" "out/Atelier-IT.apk" ;;
+              aurum) cp "$f" "out/Aurum.apk" ;;
+              ogre) cp "$f" "out/Ogre-stellaire.apk" ;;
               *) cp "$f" "out/Frequence-${flavor}.apk" ;;
             esac
           done

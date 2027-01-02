@@ -10,8 +10,8 @@ android {
         applicationId = "fr.frequence"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     // Même clé à chaque compilation : une nouvelle version s'installe par-dessus l'ancienne.
@@ -81,6 +81,18 @@ android {
             applicationIdSuffix = ".atelier"
             resValue("string", "app_name", "Atelier IT")
             buildConfigField("String", "START_URL", "\"https://claude.ai/artifact/MhYXgjj7oEc9YddLtTWm44\"")
+        }
+        create("aurum") {
+            dimension = "app"
+            applicationIdSuffix = ".aurum"
+            resValue("string", "app_name", "Aurum")
+            buildConfigField("String", "START_URL", "\"https://claude.ai/artifact/F7ZE9CL5crpD219N5SK1rv\"")
+        }
+        create("ogre") {
+            dimension = "app"
+            applicationIdSuffix = ".ogre"
+            resValue("string", "app_name", "Ogre stellaire")
+            buildConfigField("String", "START_URL", "\"https://claude.ai/artifact/Ps3FpcGsC2iebdzEpq3em9\"")
         }
         // Famille « Coda » : les apps d'apprentissage des langages.
         create("rouille") {
